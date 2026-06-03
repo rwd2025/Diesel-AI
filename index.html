@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rolling Wrench AI Mobile</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Rolling Wrench AI</div>
+        <h1>Shop Commander</h1>
+      </div>
+      <button class="pill" id="settingsBtn">⚙️</button>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <nav class="bottom-nav">
+      <button data-tab="home" class="active">Home</button>
+      <button data-tab="dashboard">Dashboard</button>
+      <button data-tab="schedule">Schedule</button>
+      <button data-tab="clock">Clock</button>
+      <button data-tab="more">More</button>
+    </nav>
+  </div>
+
+  <template id="homeTemplate">
+    <section class="truck-hero card">
+      <div class="truck-art">🚛</div>
+      <div>
+        <div class="eyebrow">Active Truck Profile</div>
+        <h2 id="heroTruck">2019 International • Cummins X15</h2>
+        <p>VIN 3HSDZAPR7KN761191 • Unit ING • LePrie Transport LLC</p>
+      </div>
+    </section>
+
+    <section class="ai-card card">
+      <div class="ai-head">
+        <div>
+          <div class="eyebrow">Universal Command Center</div>
+          <h2>Ask Rolling Wrench AI</h2>
+        </div>
+        <span class="status-dot">LIVE</span>
+      </div>
+      <textarea id="aiInput" placeholder="Ask anything... parts, VIN, quote, invoice, schedule, business, diagnostics, marketing, general questions"></textarea>
+      <div class="ai-actions">
+        <button id="askBtn">Ask</button>
+        <button>🎤 Speak</button>
+        <button>📷 Scan</button>
+        <button>📎 Attach</button>
+      </div>
+      <div id="aiOutput" class="ai-output">Try: “Water pump for 2019 X15” or “Start Job A”.</div>
+    </section>
+
+    <section class="module-grid">
+      <button data-module="customers">👤<span>Customers</span></button>
+      <button data-module="trucks">🚛<span>Trucks</span></button>
+      <button data-module="parts">🔧<span>Parts</span></button>
+      <button data-module="workorders">📋<span>Work Orders</span></button>
+      <button data-module="quotes">💲<span>Quotes</span></button>
+      <button data-module="invoices">🧾<span>Invoices</span></button>
+      <button data-module="dashboard">📊<span>Dashboard</span></button>
+      <button data-module="clock">⏱️<span>Time Clock</span></button>
+      <button data-module="schedule">📅<span>Schedule</span></button>
+      <button data-module="settings">⚙️<span>Settings</span></button>
+    </section>
+  </template>
+
+  <template id="dashboardTemplate">
+    <section class="stat-grid">
+      <div class="stat card"><span>Customers</span><b id="dashCustomers">1</b></div>
+      <div class="stat card"><span>Trucks</span><b id="dashTrucks">1</b></div>
+      <div class="stat card"><span>Quotes</span><b id="dashQuotes">2</b></div>
+      <div class="stat card"><span>Invoices</span><b id="dashInvoices">1</b></div>
+    </section>
+
+    <section class="card revenue-card">
+      <div class="eyebrow">Revenue This Week</div>
+      <h2 id="weeklyTotal">$1,559.92</h2>
+      <div class="chart" id="weeklyChart"></div>
+      <div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Upcoming Appointments</div>
+      <div class="list-row"><b>Today 8:00 AM</b><span>LePrie Transport • X15 Water Pump</span></div>
+      <div class="list-row"><b>Tomorrow 1:30 PM</b><span>Trailer brake inspection</span></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Subscription</div>
+      <p>Free invoices remaining: <b id="freeInvoices">9 / 10</b></p>
+    </section>
+  </template>
+
+  <template id="clockTemplate">
+    <section class="card">
+      <div class="section-title">Time Clock</div>
+      <p>Three independent job clocks. Starts at 0. No auto-start.</p>
+    </section>
+    <section id="clockList" class="clock-list"></section>
+  </template>
+
+  <template id="scheduleTemplate">
+    <section class="card schedule-head">
+      <div>
+        <div class="eyebrow">Schedule</div>
+        <h2>Today / Week / Month</h2>
+      </div>
+      <button id="addApptBtn">+ Job</button>
+    </section>
+    <section class="week-strip">
+      <button class="active">Mon</button><button>Tue</button><button>Wed</button><button>Thu</button><button>Fri</button><button>Sat</button><button>Sun</button>
+    </section>
+    <section class="card appointment">
+      <div class="time">8:00 AM</div>
+      <h3>LePrie Transport LLC</h3>
+      <p>2019 International • Cummins X15 • Water Pump</p>
+      <div class="row-actions"><button>Start Clock</button><button>Open Job</button><button>Navigate</button></div>
+    </section>
+    <section class="card appointment muted">
+      <div class="time">1:30 PM</div>
+      <h3>ABC Trucking</h3>
+      <p>Trailer brakes inspection</p>
+      <div class="row-actions"><button>Start Clock</button><button>Open Job</button></div>
+    </section>
+  </template>
+
+  <template id="moreTemplate">
+    <section class="card"><h2>More</h2><p>Customers, trucks, parts, work orders, quotes, invoices, settings, and subscription tools.</p></section>
+    <section class="module-grid small">
+      <button data-module="customers">👤<span>Customers</span></button>
+      <button data-module="trucks">🚛<span>Trucks</span></button>
+      <button data-module="parts">🔧<span>Parts</span></button>
+      <button data-module="quotes">💲<span>Quotes</span></button>
+      <button data-module="invoices">🧾<span>Invoices</span></button>
+      <button data-module="settings">⚙️<span>Settings</span></button>
+    </section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
